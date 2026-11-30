@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vyomeki · Curious · Adaptive · Limitless</title>
+  <meta name="description" content="Vyomeki: Python batches, tutoring, project workshops, college seminars and career guidance. Bengaluru, India." />
+  <link rel="icon" href="assets/logo.png" />
+  <style>
+    :root { --navy:#14213d; --orange:#f28c28; --bg:#fbfaf7; --text:#222; --muted:#666; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--text); background:var(--bg); line-height:1.6; }
+    a { color:var(--navy); }
+    header { position:sticky; top:0; background:#fff; border-bottom:1px solid #eee; z-index:10; }
+    nav { max-width:1000px; margin:auto; display:flex; align-items:center; justify-content:space-between; padding:.8rem 1.2rem; flex-wrap:wrap; gap:.5rem; }
+    .brand { display:flex; align-items:center; gap:.5rem; font-weight:700; font-size:1.3rem; color:var(--navy); text-decoration:none; }
+    .brand img { height:36px; }
+    nav ul { list-style:none; display:flex; gap:1.2rem; flex-wrap:wrap; }
+    nav ul a { text-decoration:none; font-weight:500; }
+    section { max-width:1000px; margin:auto; padding:3.5rem 1.2rem; }
+    h1 { font-size:2.4rem; color:var(--navy); }
+    h2 { font-size:1.7rem; color:var(--navy); margin-bottom:1rem; }
+    h2::after { content:""; display:block; width:48px; height:3px; background:var(--orange); margin-top:.4rem; }
+    .hero { text-align:center; padding-top:5rem; padding-bottom:4rem; }
+    .hero .motto { color:var(--orange); font-weight:600; letter-spacing:.1em; text-transform:uppercase; margin:.6rem 0; }
+    .hero p { max-width:620px; margin:1rem auto; color:var(--muted); }
+    .btn { display:inline-block; background:var(--navy); color:#fff; padding:.7rem 1.4rem; border-radius:6px; text-decoration:none; font-weight:600; margin:.3rem; }
+    .btn.alt { background:var(--orange); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1rem; }
+    .card { background:#fff; border:1px solid #eee; border-radius:10px; padding:1.3rem; }
+    .card h3 { color:var(--navy); margin-bottom:.4rem; }
+    .tag { display:inline-block; font-size:.75rem; background:#fff3e6; color:#b85c00; padding:.1rem .5rem; border-radius:4px; margin-left:.3rem; }
+    ul.list { padding-left:1.2rem; }
+    .muted { color:var(--muted); }
+    footer { text-align:center; padding:2rem 1rem; color:var(--muted); font-size:.9rem; border-top:1px solid #eee; }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a class="brand" href="#"><img src="assets/logo.png" alt="" /> Vyomeki</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#batches">Batches</a></li>
+      <li><a href="#feedback">Feedback</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Vyomeki</h1>
+  <div class="motto">Curious · Adaptive · Limitless</div>
+  <p><!-- TAGLINE: replace once finalised -->Learn by building: practical programming, science and engineering, taught through real projects.</p>
+  <a class="btn" href="#batches">See current batch</a>
+  <a class="btn alt" href="#contact">Enquire now</a>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>About Vyomeki</h2>
+  <p>Vyomeki is a Bengaluru-based learning and engineering studio and a registered MSME. The name joins <strong>vyom</strong>, Sanskrit for <em>sky</em> (the limitless), with a part meant to suggest adaptability. Those are the qualities we want every learner to leave with.</p>
+  <p>Our sessions are run by working engineers with industry experience in embedded systems and software, and with years of tutoring Mathematics and Science. Every course ends with something real you've built and can show.</p>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <h2>What we do</h2>
+  <div class="grid">
+    <div class="card"><h3>🐍 Programming batches</h3><p>Python from scratch in small groups, with mini projects every week.</p></div>
+    <div class="card"><h3>📐 Tutoring</h3><p>Mathematics and Science, concept-first, for school and college students.</p></div>
+    <div class="card"><h3>🛠️ Project workshops</h3><p>Guidance on student and final-year projects, from idea to working demo.</p></div>
+    <div class="card"><h3>🎤 Seminars &amp; webinars</h3><p>Sessions for colleges on programming, embedded systems and industry readiness.</p></div>
+    <div class="card"><h3>🧑‍🏫 Career guidance</h3><p>Personal roadmaps for students moving into software and embedded roles.</p></div>
+    <div class="card"><h3>⚙️ Embedded engineering <span class="tag">Coming soon</span></h3><p>Firmware, RTOS, embedded Linux and board bring-up for products and prototypes.</p></div>
+  </div>
+</section>
+
+<!-- BATCHES -->
+<section id="batches">
+  <h2>Batches</h2>
+  <div class="card">
+    <h3>Python Batch 01 <span class="tag">Free trial</span></h3>
+    <p class="muted">Status: Running · Mode: <!-- Online / Offline --> Online</p>
+    <ul class="list">
+      <li>Python basics: variables, control flow, functions</li>
+      <li>Data structures and file handling</li>
+      <li>Mini projects every week, plus a final project</li>
+      <li>Certificate of completion</li>
+    </ul>
+    <p style="margin-top:.8rem">Want to join the next batch? <a href="#contact">Register your interest →</a></p>
+  </div>
+  <p class="muted" style="margin-top:1rem">Student projects are published on <a href="https://github.com/vyomeki">GitHub</a>.</p>
+</section>
+
+<!-- FEEDBACK -->
+<section id="feedback">
+  <h2>What learners say</h2>
+  <div class="grid">
+    <!-- Copy this card for each feedback entry you get from the Google Form -->
+    <div class="card"><p>"Feedback from Batch 01 will appear here."</p><p class="muted">— Learner name, Batch 01</p></div>
+  </div>
+  <p style="margin-top:1rem">Attended a session? <a href="GOOGLE_FORM_FEEDBACK_LINK" target="_blank" rel="noopener">Share your feedback</a></p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Get in touch</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Register / Enquire</h3>
+      <p>For joining a batch, booking tutoring, or hosting a seminar at your college.</p>
+      <a class="btn" href="GOOGLE_FORM_ENQUIRY_LINK" target="_blank" rel="noopener">Open enquiry form</a>
+    </div>
+    <div class="card">
+      <h3>Certificates</h3>
+      <p>Completed a batch? Request or verify your certificate.</p>
+      <a class="btn alt" href="GOOGLE_FORM_CERTIFICATE_LINK" target="_blank" rel="noopener">Certificate form</a>
+    </div>
+    <div class="card">
+      <h3>Contact</h3>
+      <p>✉️ <a href="mailto:VYOMEKI_EMAIL">VYOMEKI_EMAIL</a></p>
+      <p>💼 <a href="https://www.linkedin.com/company/vyomeki" target="_blank" rel="noopener">LinkedIn</a></p>
+      <p>💻 <a href="https://github.com/vyomeki" target="_blank" rel="noopener">GitHub</a></p>
+      <p>📍 Bengaluru, India</p>
+    </div>
+    <!-- PAYMENTS: uncomment when paid batches start
+    <div class="card">
+      <h3>Pay via UPI</h3>
+      <img src="assets/upi-qr.png" alt="Vyomeki UPI QR" style="max-width:180px" />
+      <p class="muted">Share the screenshot on the enquiry form after paying.</p>
+    </div>
+    -->
+  </div>
+</section>
+
+<footer>
+  © <span id="yr"></span> Vyomeki · Registered MSME · Bengaluru, India
+</footer>
+
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
