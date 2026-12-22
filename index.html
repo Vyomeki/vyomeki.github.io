@@ -125,7 +125,7 @@ footer a{color:var(--slate)}
       <li><a href="#about">About</a></li>
       <li><a href="#focus">What we do</a></li>
       <li><a href="#work">Projects</a></li>
-      <li><a href="#learn">Learning</a></li>
+      <li><a href="#learn">Sessions</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
@@ -238,12 +238,13 @@ footer a{color:var(--slate)}
   <div class="wrap">
     <div class="sec-head">
       <div class="mono">Learning</div>
-      <h2>Current batch</h2>
-      <p>Small groups, real projects, and a verifiable certificate at the end.</p>
+      <h2>Upcoming sessions</h2>
+      <p>Small groups, real projects, and a certificate anyone can verify online.</p>
     </div>
-    <div class="cards" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-      <div class="card"><span class="status">Pilot · Running</span><div class="mono">VY26BLR-PY01 · Online</div><h3>Python Foundations</h3><p>Python from scratch: basics, data structures, file handling, weekly mini projects and a final project published on GitHub.</p></div>
-      <div class="card"><div class="mono">Results</div><h3>Learner outcomes</h3><p>Before/after test scores, capstone projects and feedback from Batch 01 will be published here when the batch completes.</p><a class="more" href="#contact">Register interest for the next batch →</a></div>
+    <div class="cards" id="sessions" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <!-- Shown until the live feed is connected; replaced automatically by live batches -->
+      <div class="card"><span class="status">Free demo session</span><div class="mono">Online · 60 minutes</div><h3>Git &amp; GitHub for Engineers</h3><p>From first commit to CI/CD: version control, branching, pull requests, reviews, issues and GitHub Actions, explained for any engineer.</p><a class="more" href="courses/git.html">Course details &amp; notes →</a><a class="more" href="mailto:vyomeki@gmail.com?subject=Register%20interest%3A%20Git%20%26%20GitHub%20for%20Engineers">Dates soon: register interest →</a></div>
+      <div class="card"><span class="status">Pilot · Running</span><div class="mono">Python Foundations</div><h3>Python from scratch</h3><p>Basics, data structures, files, weekly mini projects and a final project on GitHub. Results and learner outcomes will be published when the pilot completes.</p><a class="more" href="#contact">Ask about the next batch →</a></div>
     </div>
   </div>
 </section>
@@ -270,5 +271,29 @@ footer a{color:var(--slate)}
     <span>Curious by nature. Adaptive by design. Limitless by choice.</span>
   </div>
 </footer>
+<script>
+/* Live batches from the Vyomeki register (Apps Script web app). Leave FEED_URL empty to keep the static cards. */
+const FEED_URL = '';
+(async function () {
+  if (!FEED_URL) return;
+  try {
+    const r = await fetch(FEED_URL + '?type=batches');
+    const { batches } = await r.json();
+    if (!batches || !batches.length) return;
+    const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    const fmt = d => d ? new Date(d + 'T00:00:00').toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'}) : 'Dates soon';
+    document.getElementById('sessions').innerHTML = batches.map(b => {
+      const seats = b.seatsLeft === null ? '' : (b.seatsLeft > 0 ? b.seatsLeft + ' seats left' : 'Full');
+      const fee = b.fee ? '\u20b9' + b.fee : 'Free';
+      const reg = b.registerUrl && b.seatsLeft !== 0 ? '<a class="more" href="' + esc(b.registerUrl) + '" target="_blank" rel="noopener">Register \u2192</a>' : '';
+      const course = b.id.indexOf('-GIT') > 0 ? '<a class="more" href="courses/git.html">Course details &amp; notes \u2192</a>' : '';
+      return '<div class="card"><span class="status">' + esc(fee + (seats ? ' \u00b7 ' + seats : '')) + '</span>' +
+        '<div class="mono">' + esc(b.id) + ' \u00b7 ' + esc(b.mode) + '</div><h3>' + esc(b.course) + '</h3>' +
+        '<p>' + esc(b.description) + '</p><p><strong>' + esc(fmt(b.start)) + (b.time ? ', ' + esc(b.time) + ' IST' : '') + '</strong>' +
+        (b.sessions > 1 ? ' \u00b7 ' + b.sessions + ' sessions' : '') + (b.durationMin ? ' \u00b7 ' + b.durationMin + ' min' : '') + '</p>' + course + reg + '</div>';
+    }).join('');
+  } catch (e) { /* keep static cards */ }
+})();
+</script>
 </body>
 </html>

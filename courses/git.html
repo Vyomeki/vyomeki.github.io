@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git &amp; GitHub for Engineers · Vyomeki</title>
+<meta name="description" content="A 60-minute, hands-on session on Git and GitHub for any engineer: commits, branches, pull requests, reviews, issues and CI/CD with GitHub Actions.">
+<meta property="og:title" content="Git & GitHub for Engineers · Vyomeki">
+<meta property="og:description" content="From first commit to CI/CD in 60 minutes. Free demo session by Vyomeki, Bengaluru.">
+<meta property="og:image" content="https://vyomeki.github.io/assets/logo.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--indigo:#0B132B;--navy:#1C2541;--ivory:#F8F7F4;--saffron:#F59E0B;--amber:#B45309;--slate:#94A3B8;--ink2:#3B4560;--line:#E3E1DA;--soft:#FEF3C7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--indigo);background:var(--ivory);line-height:1.65;font-size:17px}
+a{color:inherit}.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;line-height:1.2;margin:0}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.14em;font-size:12px}
+code,pre{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px}
+code{background:#ECE9E1;padding:1px 6px;border-radius:4px}
+pre{background:var(--indigo);color:#E8ECF4;padding:18px 20px;border-radius:12px;overflow-x:auto;line-height:1.55}
+header.nav{position:sticky;top:0;z-index:10;background:rgba(248,247,244,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;letter-spacing:.18em}
+.brand img{width:34px;height:34px}
+.nav a.back{text-decoration:none;color:var(--ink2);font-size:15px}
+.hero{background:var(--indigo);color:var(--ivory);padding:64px 0 56px}
+.hero .mono{color:var(--saffron)}
+.hero h1{font-size:clamp(34px,5vw,52px);margin:12px 0 10px}
+.hero p{color:#CBD2E0;font-size:19px;max-width:40em;margin:0 0 24px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.facts span{border:1px solid #2E3A5C;background:var(--navy);border-radius:999px;padding:6px 14px;font-size:14px}
+.btn{display:inline-block;padding:13px 22px;border-radius:8px;text-decoration:none;font-weight:600;background:var(--saffron);color:var(--indigo)}
+.btn:hover{background:#FBB33A}
+.btn.ghost{background:transparent;border:1.5px solid #4A5578;color:var(--ivory);margin-left:8px}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+section h2{font-size:30px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{font-size:18px;margin-bottom:6px}.card p{margin:0;color:var(--ink2);font-size:15px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+th{background:var(--indigo);color:var(--ivory);font-weight:600}
+td.min{white-space:nowrap;color:var(--amber);font-weight:600}
+.map td:last-child{font-family:'JetBrains Mono',monospace;color:var(--amber);font-weight:600;font-size:14px}
+.callout{background:var(--soft);border:1px solid var(--saffron);border-radius:12px;padding:16px 20px;margin-top:16px}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;font-family:'Space Grotesk',Inter,sans-serif;font-size:18px}
+details ul{margin:10px 0 0;padding-left:20px;color:var(--ink2)}details li{margin:4px 0}
+.reg{background:var(--indigo);color:var(--ivory);border-radius:16px;padding:28px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.reg p{margin:0;color:#CBD2E0}
+footer{color:var(--slate);font-size:14px;padding:26px 0;background:#070C1D}
+@media (max-width:720px){.grid{grid-template-columns:1fr}.btn.ghost{margin:10px 0 0}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../"><img src="../assets/logo.png" alt="Vyomeki logo">VYOMEKI</a>
+  <a class="back" href="../#learn">← All sessions</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="mono">Course GIT · Free demo session</div>
+  <h1>Git &amp; GitHub for Engineers</h1>
+  <p>From first commit to CI/CD in 60 minutes: how Git really works, how teams collaborate on GitHub, and how to automate build and test with GitHub Actions.</p>
+  <div class="facts"><span>60 minutes</span><span>Online</span><span>Beginner → professional</span><span>Certificate of participation</span></div>
+  <a class="btn" id="regBtn" href="mailto:vyomeki@gmail.com?subject=Register%20interest%3A%20Git%20%26%20GitHub%20for%20Engineers">Register interest</a>
+  <a class="btn ghost" href="#outline">See the outline</a>
+</div></div>
+
+<main>
+<section><div class="wrap">
+  <h2>What you'll be able to do</h2>
+  <div class="grid">
+    <div class="card"><h3>Track</h3><p>Record changes and recover any earlier version of your work.</p></div>
+    <div class="card"><h3>Branch</h3><p>Work in parallel on features and fixes, then integrate safely.</p></div>
+    <div class="card"><h3>Collaborate</h3><p>Propose changes with pull requests and take part in code reviews.</p></div>
+    <div class="card"><h3>Automate</h3><p>Read and write a basic GitHub Actions workflow that builds and tests every change.</p></div>
+  </div>
+  <p style="color:var(--ink2);margin-top:16px">For software, embedded, hardware and test engineers, and engineering students. Examples include firmware and embedded projects. No prior Git experience needed.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>The idea in one picture: the teacher's master notes</h2>
+  <p style="color:var(--ink2)">A teacher keeps a master copy of the class notes. Each student takes a personal copy. When a student adds something from class or fixes a spelling mistake, they change their own copy and submit it. The teacher checks it, updates the master copy and tells everyone to update theirs. Git works the same way:</p>
+  <table class="map">
+    <tr><th>Classroom</th><th>Git / GitHub</th></tr>
+    <tr><td>Teacher's master copy</td><td>main on GitHub</td></tr>
+    <tr><td>Student's personal copy</td><td>your clone</td></tr>
+    <tr><td>Student adds a correction</td><td>commit on a branch</td></tr>
+    <tr><td>Submits it to the teacher</td><td>pull request</td></tr>
+    <tr><td>Teacher checks it</td><td>code review + CI</td></tr>
+    <tr><td>Master copy updated</td><td>merge into main</td></tr>
+    <tr><td>"Update your copies!"</td><td>each developer runs git pull</td></tr>
+  </table>
+  <div class="callout"><strong>One important difference:</strong> Git never pushes updates into anyone's copy automatically. Each developer fetches or pulls the new history themselves.</div>
+</div></section>
+
+<section id="outline"><div class="wrap">
+  <h2>Session plan (60 min)</h2>
+  <table>
+    <tr><th>Min</th><th>Topic</th></tr>
+    <tr><td class="min">0–6</td><td>Why version control · centralized vs distributed · the teacher analogy</td></tr>
+    <tr><td class="min">6–17</td><td>How Git thinks: snapshots, working tree → staging → repository, anatomy of a commit, core vocabulary</td></tr>
+    <tr><td class="min">17–25</td><td>Essential commands + live demo: your first repository</td></tr>
+    <tr><td class="min">25–35</td><td>Branches, fast-forward vs 3-way merge, conflicts, rebase vs merge, undo &amp; rescue</td></tr>
+    <tr><td class="min">35–42</td><td>Team workflow on GitHub: pull requests, reviews, issues, CODEOWNERS, branch protection</td></tr>
+    <tr><td class="min">42–52</td><td>CI/CD and GitHub Actions: workflows, jobs, steps, a real firmware build-and-test example</td></tr>
+    <tr><td class="min">52–57</td><td>Branching strategies, codebase hygiene, GitHub beyond code</td></tr>
+    <tr><td class="min">57–60</td><td>Wrap-up, practice exercise, Q&amp;A</td></tr>
+  </table>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Session notes</h2>
+  <details open><summary>1 · Why version control</summary><ul>
+    <li>Without it: overwritten files, "which version works?", no record of <em>why</em> something changed.</li>
+    <li>With it: full history, safe experiments, parallel teamwork, traceability, easy rollback.</li>
+    <li>Centralized systems keep history on one server; Git is distributed: every clone has the full history, so you can commit offline.</li></ul></details>
+  <details><summary>2 · How Git thinks</summary><ul>
+    <li>A commit is a <strong>snapshot</strong> of the whole project plus metadata and a link to its parent; unchanged files are reused, not copied.</li>
+    <li>Three areas: <strong>working tree</strong> (edit) → <strong>staging area</strong> (choose) → <strong>repository</strong> (record).</li>
+    <li><code>HEAD</code> is where you are now, usually the tip of the current branch.</li></ul></details>
+  <details><summary>3 · Essential commands</summary>
+<pre>git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+git init sensor-node &amp;&amp; cd sensor-node
+git status                 # what changed?
+git add README.md main.c   # stage
+git diff --staged          # review before committing
+git commit -m "Add README and main loop"
+git switch -c feature/read-sensor
+git commit -am "Read temperature over I2C"
+git log --oneline --graph
+git push -u origin feature/read-sensor
+git pull                   # fetch + integrate others' work</pre></details>
+  <details><summary>4 · Branching, merging &amp; conflicts</summary><ul>
+    <li>A branch is a movable pointer to a commit: cheap, instant, at any project size.</li>
+    <li><strong>Fast-forward</strong>: main hadn't moved, so the pointer slides forward. <strong>3-way merge</strong>: both moved, so Git creates a merge commit with two parents.</li>
+    <li>Conflict = both sides changed the same lines. Read both intentions, edit to the right result, remove markers, build &amp; test, then <code>git add</code> and <code>git commit</code>.</li>
+    <li>Rebase replays your commits on a new base (new commit IDs). Golden rule: never rebase commits others have already pulled.</li></ul></details>
+  <details><summary>5 · Undo &amp; rescue</summary><ul>
+    <li><code>git restore &lt;file&gt;</code> discard an unstaged edit · <code>git restore --staged &lt;file&gt;</code> unstage</li>
+    <li><code>git revert &lt;sha&gt;</code> undo a commit others already have (safe on shared history)</li>
+    <li><code>git reset --soft|--mixed|--hard &lt;sha&gt;</code> move your branch back (rewrites history; local only)</li>
+    <li><code>git stash</code> / <code>git stash pop</code> park unfinished work · <code>git reflog</code> find "lost" commits</li></ul></details>
+  <details><summary>6 · Working as a team on GitHub</summary><ul>
+    <li>Branch → commit → push → <strong>pull request</strong> → review + CI → merge → everyone pulls.</li>
+    <li>Issues and labels track work; "Fixes #42" in a PR closes the issue on merge.</li>
+    <li>CODEOWNERS requests the right reviewers; branch protection requires reviews and passing checks before merging to main.</li></ul></details>
+  <details><summary>7 · CI/CD with GitHub Actions</summary>
+<pre>name: firmware-ci
+on:
+  push: { branches: [main] }
+  pull_request:
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y gcc-arm-none-eabi
+      - run: make firmware      # cross-compile
+      - run: make test-host     # unit tests on the host
+      - uses: actions/upload-artifact@v4
+        with: { name: firmware, path: build/*.bin }</pre>
+  <ul><li><strong>CI</strong>: every change is built and tested. <strong>Continuous delivery</strong>: always release-ready. <strong>Continuous deployment</strong>: qualifying changes ship automatically.</li>
+    <li>Run hardware-in-the-loop tests on a controlled self-hosted runner; never expose secrets to untrusted pull requests.</li></ul></details>
+  <details><summary>8 · Good practice</summary><ul>
+    <li>Branching strategies: GitHub Flow (simple), Git Flow (scheduled releases), trunk-based (small, frequent merges).</li>
+    <li>Commit messages explain <em>why</em>. Tag releases with semantic versions (MAJOR.MINOR.PATCH).</li>
+    <li>Use Git LFS for large binaries and submodules deliberately. Never commit secrets: if one leaks, rotate it.</li></ul></details>
+  <p style="color:var(--ink2);margin-top:14px">Participants receive the full slide deck, a one-page cheat sheet and a practice exercise after the session.</p>
+</div></section>
+
+<section style="border-bottom:0"><div class="wrap">
+  <div class="reg">
+    <div><h2 style="font-size:24px;margin-bottom:6px">Join the next session</h2><p id="regInfo">Dates will be announced soon. Register your interest and we'll email you the schedule.</p></div>
+    <a class="btn" id="regBtn2" href="mailto:vyomeki@gmail.com?subject=Register%20interest%3A%20Git%20%26%20GitHub%20for%20Engineers">Register interest</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">© 2026 Vyomeki · Bengaluru, India · <a href="../">vyomeki.github.io</a></div></footer>
+
+<script>
+/* When the live feed is connected, switch the buttons to the batch's registration form */
+const FEED_URL = '';
+(async function () {
+  if (!FEED_URL) return;
+  try {
+    const { batches } = await (await fetch(FEED_URL + '?type=batches')).json();
+    const b = (batches || []).find(x => x.id.indexOf('-GIT') > 0 && x.registerUrl && x.seatsLeft !== 0);
+    if (!b) return;
+    const d = b.start ? new Date(b.start + 'T00:00:00').toLocaleDateString('en-IN', {weekday:'short', day:'numeric', month:'short', year:'numeric'}) : '';
+    ['regBtn', 'regBtn2'].forEach(id => { const a = document.getElementById(id); a.href = b.registerUrl; a.textContent = 'Register now'; a.target = '_blank'; a.rel = 'noopener'; });
+    document.getElementById('regInfo').textContent = 'Next batch ' + b.id + ': ' + d + (b.time ? ', ' + b.time + ' IST' : '') +
+      (b.seatsLeft !== null ? ' · ' + b.seatsLeft + ' seats left' : '') + (b.fee ? ' · \u20b9' + b.fee : ' · Free');
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
