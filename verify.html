@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificates · Vyomeki</title>
+<meta name="description" content="Find your Vyomeki certificate, or check that a certificate is genuine.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--indigo:#0B132B;--navy:#1C2541;--ivory:#F8F7F4;--saffron:#F59E0B;--amber:#B45309;--slate:#94A3B8;--ink2:#3B4560;--line:#E3E1DA;--soft:#FEF3C7;--ok:#15803D;--bad:#B91C1C}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--indigo);background:var(--ivory);line-height:1.6;font-size:17px}
+a{color:inherit}.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+h1,h2{font-family:'Space Grotesk',Inter,sans-serif;line-height:1.2;margin:0}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.14em;font-size:12px}
+header.nav{background:rgba(248,247,244,.94);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;letter-spacing:.18em}
+.brand img{width:34px;height:34px}
+.nav a.back{text-decoration:none;color:var(--ink2);font-size:15px}
+.hero{background:var(--indigo);color:var(--ivory);padding:52px 0 44px}
+.hero .mono{color:var(--saffron)}.hero h1{font-size:clamp(30px,4.5vw,44px);margin:10px 0 8px}
+.hero p{color:#CBD2E0;margin:0;max-width:38em}
+main{padding:40px 0 56px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h2{font-size:21px;margin-bottom:6px}.card p.sub{margin:0 0 14px;color:var(--ink2);font-size:15px}
+label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+input{width:100%;padding:11px 12px;border:1px solid #CFCBC0;border-radius:8px;font:inherit;font-size:16px;background:#FCFBF8}
+input:focus{outline:2px solid var(--saffron);border-color:var(--saffron)}
+button{margin-top:14px;padding:12px 20px;border:0;border-radius:8px;background:var(--saffron);color:var(--indigo);font:inherit;font-weight:600;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.result{margin-top:24px}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.box.ok{border-color:var(--ok)}.box.bad{border-color:var(--bad)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;margin-bottom:8px}
+.ok .tag{background:#DCFCE7;color:var(--ok)}.bad .tag{background:#FEE2E2;color:var(--bad)}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:12px 0}
+.row:first-of-type{border-top:0}
+.row a{font-weight:600;color:var(--amber)}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:0}dt{color:var(--ink2)}dd{margin:0;font-weight:600}
+.note{font-size:14px;color:var(--ink2);margin-top:28px}
+footer{color:var(--slate);font-size:14px;padding:26px 0;background:#070C1D}
+@media (max-width:720px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="./"><img src="assets/logo.png" alt="">VYOMEKI</a>
+  <a class="back" href="./">← vyomeki.github.io</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="mono">Certificates</div>
+  <h1>Find or verify a certificate</h1>
+  <p>Students can download their certificates here. Anyone can check that a Vyomeki certificate is genuine.</p>
+</div></div>
+
+<main><div class="wrap">
+  <div class="grid">
+    <form class="card" id="mine">
+      <h2>My certificates</h2>
+      <p class="sub">Use the email you registered with and your Student ID (it's in your registration email).</p>
+      <label for="em">Email</label>
+      <input id="em" type="email" autocomplete="email" required placeholder="you@example.com">
+      <label for="sid">Student ID</label>
+      <input id="sid" required placeholder="VYS26-0007" pattern="[Vv][Yy][Ss]\d{2}-\d{4}">
+      <button type="submit">Show my certificates</button>
+    </form>
+    <form class="card" id="check">
+      <h2>Verify a certificate</h2>
+      <p class="sub">Enter the certificate ID printed on the certificate.</p>
+      <label for="cid">Certificate ID</label>
+      <input id="cid" required placeholder="VY26ONL-GIT01-07">
+      <button type="submit">Verify</button>
+    </form>
+  </div>
+  <div class="result" id="out" aria-live="polite"></div>
+  <p class="note">Problems? Write to <a href="mailto:vyomeki@gmail.com">vyomeki@gmail.com</a> with your Student ID.</p>
+</div></main>
+
+<footer><div class="wrap">© 2026 Vyomeki · Bengaluru, India · <a href="./">vyomeki.github.io</a></div></footer>
+
+<script>
+const FEED_URL = 'https://script.google.com/macros/s/AKfycbzNjx0qjr5HXnGgh8kiJp2TYxbrJwR2T5eYm3Fn38olq8xDmqleasQM138TdelqUFOv/exec';
+const out = document.getElementById('out');
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const safeUrl = u => /^https:\/\/(drive|docs)\.google\.com\//.test(String(u)) ? u : '#';
+async function ask(params, btn) {
+  btn.disabled = true; out.innerHTML = '<div class="box">Checking…</div>';
+  try { return await (await fetch(FEED_URL + '?' + new URLSearchParams(params))).json(); }
+  catch (e) { out.innerHTML = '<div class="box bad"><span class="tag">Could not connect</span><p>Please try again in a minute.</p></div>'; return null; }
+  finally { btn.disabled = false; }
+}
+document.getElementById('mine').addEventListener('submit', async e => {
+  e.preventDefault();
+  const r = await ask({email: em.value.trim(), sid: sid.value.trim().toUpperCase()}, e.submitter || e.target.querySelector('button'));
+  if (!r) return;
+  if (r.limited) { out.innerHTML = '<div class="box bad"><span class="tag">Too many attempts</span><p>Please try again in an hour.</p></div>'; return; }
+  if (!r.found) { out.innerHTML = '<div class="box bad"><span class="tag">Not found</span><p>That email and Student ID don\'t match our records. Check both and try again.</p></div>'; return; }
+  const list = (r.certificates || []).map(c => '<div class="row"><div><strong>' + esc(c.course) + '</strong><br><span class="mono">' + esc(c.id) + ' · ' + esc(c.completedOn) + '</span></div><a href="' + esc(safeUrl(c.pdf)) + '" target="_blank" rel="noopener">Open PDF →</a></div>').join('');
+  out.innerHTML = '<div class="box ok"><span class="tag">Hello, ' + esc(r.name) + '</span>' + (list || '<p>No certificates yet. They are issued after your batch ends, if you meet the requirements.</p>') + '</div>';
+});
+document.getElementById('check').addEventListener('submit', async e => {
+  e.preventDefault();
+  const r = await ask({cert: cid.value.trim().toUpperCase()}, e.submitter || e.target.querySelector('button'));
+  if (!r) return;
+  if (!r.found) { out.innerHTML = '<div class="box bad"><span class="tag">Not found</span><p>No valid certificate has this ID. Check it was typed exactly as printed.</p></div>'; return; }
+  out.innerHTML = '<div class="box ok"><span class="tag">Genuine Vyomeki certificate</span><dl>' +
+    '<dt>Certificate ID</dt><dd>' + esc(r.id) + '</dd><dt>Awarded to</dt><dd>' + esc(r.name) + '</dd><dt>Course</dt><dd>' + esc(r.course) + '</dd>' +
+    '<dt>Batch</dt><dd>' + esc(r.batch) + '</dd><dt>Completed</dt><dd>' + esc(r.completedOn) + '</dd><dt>Status</dt><dd>' + esc(r.status) + '</dd></dl></div>';
+});
+const pid = new URLSearchParams(location.search).get('id');
+if (pid) { cid.value = pid; document.getElementById('check').requestSubmit(); }
+</script>
+</body>
+</html>
