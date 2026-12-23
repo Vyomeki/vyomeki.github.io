@@ -98,7 +98,7 @@ async function ask(params, btn) {
 }
 document.getElementById('mine').addEventListener('submit', async e => {
   e.preventDefault();
-  const r = await ask({email: em.value.trim(), sid: sid.value.trim().toUpperCase()}, e.submitter || e.target.querySelector('button'));
+  const r = await ask({email: em.value.trim(), student: sid.value.trim().toUpperCase()}, e.submitter || e.target.querySelector('button'));
   if (!r) return;
   if (r.limited) { out.innerHTML = '<div class="box bad"><span class="tag">Too many attempts</span><p>Please try again in an hour.</p></div>'; return; }
   if (!r.found) { out.innerHTML = '<div class="box bad"><span class="tag">Not found</span><p>That email and Student ID don\'t match our records. Check both and try again.</p></div>'; return; }
